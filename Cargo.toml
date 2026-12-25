@@ -1,0 +1,22 @@
+[package]
+name = "plutarch-transcribe"
+version = "1.0.0"
+edition = "2021"
+description = "Plutarch — offline English speech to text. Batch, timestamps, SRT/VTT/JSON. Pro US$9/month."
+license = "LicenseRef-Source-Available-1.0"
+homepage = "https://simoesctt.github.io/plutarch-transcribe/"
+repository = "https://github.com/SimoesCTT/plutarch-transcribe"
+keywords = ["speech-to-text", "transcription", "asr", "offline", "subtitles"]
+categories = ["command-line-utilities", "multimedia::audio"]
+
+[[bin]]
+name = "plutarch"
+path = "src/main.rs"
+
+# Zero dependencies: std only.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

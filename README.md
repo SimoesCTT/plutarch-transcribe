@@ -7,8 +7,9 @@
 Plutarch turns recordings into punctuated, capitalised text locally — meetings,
 interviews, lectures, voice notes — with no account and no cloud upload.
 
-Plutarch runs an 8.4 MB English speech-recognition model, smaller than
-one minute of CD-quality audio.
+Plutarch is a Rust command-line tool — std only, zero dependencies, one
+small binary — running an 8.4 MB English speech-recognition model,
+smaller than one minute of CD-quality audio.
 
 Landing page: https://simoesctt.github.io/plutarch-transcribe/
 
@@ -38,7 +39,9 @@ each renewal. Support: amexsimoes@gmail.com. No refunds.
 ## Install
 
 ```bash
-pip install .                     # Plutarch, from this repo
+git clone https://github.com/SimoesCTT/plutarch-transcribe
+cd plutarch-transcribe
+cargo install --path .            # builds the Rust binary: plutarch
 plutarch setup                    # fetches the speech runtime + 8.4 MB model
 ```
 
@@ -51,11 +54,12 @@ device; link in `ATTRIBUTION.md`.
 
 ### Platform note (honest)
 
-Launch material put the open pip kernels on Apple silicon Macs, with
+Launch material put the open runtime kernels on Apple silicon Macs, with
 Linux/Windows/Nvidia/phones via a separate SDK. Newer runtime releases
-ship Linux and Windows wheels and state the speech models run on any CPU. Plutarch itself is plain Python and runs
-wherever the runtime does; if the runtime cannot run on your machine,
-Plutarch says so plainly instead of failing silently.
+ship Linux and Windows builds and state the speech models run on any CPU.
+Plutarch itself is a native Rust binary and runs wherever the runtime
+does; if the runtime cannot run on your machine, Plutarch says so
+plainly instead of failing silently.
 
 ## Use
 

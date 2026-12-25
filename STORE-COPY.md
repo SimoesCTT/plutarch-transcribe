@@ -40,5 +40,5 @@ the seven public Open ASR Leaderboard English sets (published figures),
 beating
 Whisper-tiny.en (15.85 %, 75 MB) at one ninth of the size. English only.
 
-Install: Plutarch from GitHub, then `plutarch setup`.
+Install: Rust binary from GitHub (`cargo install --path .`), then `plutarch setup`.
 Support amexsimoes@gmail.com. No refunds.

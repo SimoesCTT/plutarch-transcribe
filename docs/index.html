@@ -48,8 +48,9 @@
   other — meetings, interviews, lectures and voice notes turned into
   punctuated, capitalised transcripts locally, with no account and no cloud.</p>
 
-  <p>Plutarch runs an 8.4&nbsp;MB English speech-recognition model, smaller
-  than one minute of CD-quality audio.</p>
+  <p>Plutarch is a Rust command-line tool — std only, zero dependencies —
+  running an 8.4&nbsp;MB English speech-recognition model, smaller than one
+  minute of CD-quality audio.</p>
 
   <h2>Pay to use</h2>
   <div class="cards">
@@ -79,8 +80,9 @@
 
   <h2>Install and use</h2>
   <pre>git clone https://github.com/SimoesCTT/plutarch-transcribe
-cd plutarch-transcribe &amp;&amp; pip install .
-plutarch setup   # fetches the speech runtime + 8.4 MB model
+cd plutarch-transcribe
+cargo install --path .   # Rust binary, std only, zero dependencies
+plutarch setup           # fetches the speech runtime + 8.4 MB model
 
 plutarch transcribe meeting.m4a                       # free demo
 plutarch unlock YOUR-CODE                             # Pro, code emailed after payment
