@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plutarch-transcribe"
+version = "1.0.0"
+description = "Plutarch — offline English speech to text on your own machine. Powered by Phonon, Fermion Research."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Source-Available Licence 1.0 (wrapper); Phonon Nano weights under Fermion Community License" }
+authors = [{ name = "Americo Simoes (OLYSSIPO)", email = "amexsimoes@gmail.com" }]
+keywords = ["speech-to-text", "transcription", "asr", "offline", "phonon", "subtitles", "srt"]
+dependencies = []
+
+[project.optional-dependencies]
+engine = ["fermion-research>=0.2.18"]
+
+[project.scripts]
+plutarch = "plutarch_transcribe.cli:main"
+
+[project.urls]
+Homepage = "https://simoesctt.github.io/plutarch-transcribe/"
+Repository = "https://github.com/SimoesCTT/plutarch-transcribe"
+
+[tool.setuptools]
+packages = ["plutarch_transcribe"]

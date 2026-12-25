@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plutarch — speech to text, offline</title>
+<meta name="description" content="Plutarch: offline English speech-to-text on your own machine. Batch transcription, word timestamps, SRT/VTT/JSON subtitles. Pro US$9/month. Powered by Phonon, Fermion Research.">
+<meta property="og:title" content="Plutarch — speech to text">
+<meta property="og:description" content="Offline English transcription. Your audio never leaves your computer. Pro US$9/month.">
+<meta property="og:image" content="cover.png">
+<style>
+  :root{--gold:#d4af37;--ink:#0b0b0d;--panel:#141416;--text:#ece5d3;--muted:#b8b09a}
+  *{box-sizing:border-box} body{margin:0;background:var(--ink);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 64px}
+  header{position:relative}
+  header img.cover{width:100%;display:block}
+  .hero{position:absolute;inset:auto 0 0 0;padding:24px 20px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+  h1{margin:0;font-size:clamp(38px,7vw,72px);letter-spacing:.14em;color:var(--gold)}
+  .tag{font-size:clamp(16px,2.6vw,22px);color:var(--text);margin:4px 0 0}
+  h2{color:var(--gold);letter-spacing:.06em;margin-top:44px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid #2c2c30;border-top:3px solid var(--gold);padding:20px;border-radius:6px}
+  .price{font-size:34px;color:var(--gold)}
+  table{width:100%;border-collapse:collapse} th,td{padding:8px 10px;border-bottom:1px solid #2c2c30;text-align:left}
+  th{color:var(--gold)} code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+  pre{background:var(--panel);padding:16px;overflow:auto;border-radius:6px;border:1px solid #2c2c30}
+  a{color:var(--gold)} .muted{color:var(--muted);font-size:14px}
+  .btn{display:inline-block;background:var(--gold);color:#111;padding:12px 22px;border-radius:4px;text-decoration:none;font-weight:bold;margin:6px 8px 6px 0}
+  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+  footer{border-top:1px solid #2c2c30;margin-top:56px;padding-top:20px}
+  img.logo{width:120px;border-radius:18px;float:right;margin:0 0 12px 16px}
+</style>
+</head>
+<body>
+<header>
+  <img class="cover" src="cover.png" alt="Golden bust of Plutarch, voice becoming written lines, golden corn emblem">
+  <div class="hero wrap">
+    <h1>PLUTARCH</h1>
+    <p class="tag">Speech to text. Offline, on your own machine. Your audio never leaves your computer.</p>
+  </div>
+</header>
+<main class="wrap">
+  <p><img class="logo" src="logo.png" alt="Plutarch logo">
+  Plutarch of Chaeronea wrote the <em>Parallel Lives</em> and the <em>Moralia</em>,
+  pairing Greek and Roman lives side by side so readers could judge character
+  for themselves; late in life he served as a priest at Delphi. This Plutarch
+  does the pairing for your recordings: voice on one side, written text on the
+  other — meetings, interviews, lectures and voice notes turned into
+  punctuated, capitalised transcripts locally, with no account and no cloud.</p>
+
+  <p><strong>Powered by Phonon, Fermion Research.</strong> Plutarch is built
+  around Fermion Research's Phonon Nano: an 8.4&nbsp;MB English
+  speech-recognition model, smaller than one minute of CD-quality audio.</p>
+
+  <h2>Pay to use</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Free demo</h3>
+      <p class="price">US$0</p>
+      <ul>
+        <li>One file at a time, 3 files a day</li>
+        <li>Plain-text transcript</li>
+        <li>Runs fully offline</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Plutarch Pro</h3>
+      <p class="price">US$9<span style="font-size:16px">/month</span></p>
+      <ul>
+        <li>Batch: many files or a whole folder</li>
+        <li>Word timestamps</li>
+        <li>SRT, VTT and JSON subtitle export</li>
+        <li>No daily limit</li>
+      </ul>
+      <p>Checkout link being wired up — email
+      <a href="mailto:amexsimoes@gmail.com">amexsimoes@gmail.com</a> to subscribe
+      and receive your monthly unlock code. No refunds.</p>
+    </div>
+  </div>
+
+  <h2>Install and use</h2>
+  <pre>pip install -U fermion-research   # Phonon Nano runtime + 8.4 MB weights
+git clone https://github.com/SimoesCTT/plutarch-transcribe
+cd plutarch-transcribe &amp;&amp; pip install .
+
+plutarch transcribe meeting.m4a                       # free demo
+plutarch unlock YOUR-CODE                             # Pro, code emailed after payment
+plutarch transcribe lecture.mp3 --format srt -o lecture.srt
+plutarch transcribe recordings/ --format vtt --output-dir subtitles/</pre>
+  <p class="muted">Input: wav, mp3, m4a, flac and other common audio formats.
+  English only. No install handy? Fermion's
+  <a href="https://www.fermionresearch.com/research/phonon-nano/">browser demo</a>
+  runs the same weights on your device.</p>
+
+  <h2>Benchmarks</h2>
+  <p>Fermion Research's published figures for Phonon Nano (beam search, seven
+  public English test sets of the Open ASR Leaderboard; word error rate,
+  lower is better):</p>
+  <table>
+    <tr><th>Model</th><th>Size</th><th>Average WER</th></tr>
+    <tr><td><strong>Phonon Nano</strong></td><td><strong>8.4 MB</strong></td><td><strong>14.59 %</strong></td></tr>
+    <tr><td>Whisper-tiny.en</td><td>75 MB</td><td>15.85 %</td></tr>
+    <tr><td>Moonshine-tiny</td><td>54 MB</td><td>15.87 %</td></tr>
+    <tr><td>Cactus Whistle</td><td>16.9 MB</td><td>16.01 %</td></tr>
+    <tr><td>Whisper-base.en</td><td>145 MB</td><td>12.55 %</td></tr>
+  </table>
+  <p class="muted">On AMI meeting recordings: 16.97 % vs Whisper-base.en's
+  17.34 %, at one seventeenth of the size. On digital silence it emits nothing.
+  Fermion reports 2,023× real time on an M5 MacBook. Sources:
+  <a href="https://www.fermionresearch.com/research/phonon-nano/">launch post</a>,
+  <a href="https://huggingface.co/FermionResearch/Phonon-Nano">model card</a> —
+  Fermion's own measurements, cited as published.</p>
+
+  <h2>Licence</h2>
+  <p>Plutarch's wrapper code: Source-Available Licence 1.0 (individual use
+  open; Linux distributions may not package or redistribute without prior
+  written permission). Phonon Nano weights and engine: Fermion Community
+  License — free for personal, research and education use and for
+  organisations under US$1M revenue and US$1M funding (commercial use
+  registered once, free, with Fermion); larger organisations need a
+  commercial licence from Fermion Research. Full texts in the
+  <a href="https://github.com/SimoesCTT/plutarch-transcribe">repository</a>.</p>
+
+  <footer>
+    <p><strong>Powered by Phonon, Fermion Research.</strong> Plutarch is an
+    independent product by Americo Simoes (OLYSSIPO), not affiliated with or
+    endorsed by Fermion Research. Support:
+    <a href="mailto:amexsimoes@gmail.com">amexsimoes@gmail.com</a></p>
+  </footer>
+</main>
+</body>
+</html>
