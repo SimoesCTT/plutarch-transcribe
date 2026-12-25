@@ -22,9 +22,8 @@ Landing page: https://simoesctt.github.io/plutarch-transcribe/
 | Subtitle export | — | SRT, VTT and JSON |
 | Daily limit | 3 files | None |
 
-Subscribe (Stripe, Singapore): _checkout link being wired up — email
-amexsimoes@gmail.com and you will be sent the link._
-Also on Payhip: _listing being wired up._
+Subscribe: **[https://buy.stripe.com/14AdR2dD1e4pdk56LFbbG0y](https://buy.stripe.com/14AdR2dD1e4pdk56LFbbG0y)** (Stripe, US$9/month)
+Also on Payhip: **[https://payhip.com/b/GyEZo](https://payhip.com/b/GyEZo)**
 
 After payment you are emailed a monthly unlock code:
 
