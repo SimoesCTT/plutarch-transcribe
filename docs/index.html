@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plutarch — speech to text, offline</title>
-<meta name="description" content="Plutarch: offline English speech-to-text on your own machine. Batch transcription, word timestamps, SRT/VTT/JSON subtitles. Pro US$9/month. Powered by Phonon, Fermion Research.">
+<meta name="description" content="Plutarch: offline English speech-to-text on your own machine. Batch transcription, word timestamps, SRT/VTT/JSON subtitles. Pro US$9/month.">
 <meta property="og:title" content="Plutarch — speech to text">
 <meta property="og:description" content="Offline English transcription. Your audio never leaves your computer. Pro US$9/month.">
 <meta property="og:image" content="cover.png">
@@ -48,9 +48,8 @@
   other — meetings, interviews, lectures and voice notes turned into
   punctuated, capitalised transcripts locally, with no account and no cloud.</p>
 
-  <p><strong>Powered by Phonon, Fermion Research.</strong> Plutarch is built
-  around Fermion Research's Phonon Nano: an 8.4&nbsp;MB English
-  speech-recognition model, smaller than one minute of CD-quality audio.</p>
+  <p>Plutarch runs an 8.4&nbsp;MB English speech-recognition model, smaller
+  than one minute of CD-quality audio.</p>
 
   <h2>Pay to use</h2>
   <div class="cards">
@@ -79,7 +78,7 @@
   </div>
 
   <h2>Install and use</h2>
-  <pre>pip install -U fermion-research   # Phonon Nano runtime + 8.4 MB weights
+  <pre>pip install -U fermion-research   # speech runtime + 8.4 MB weights
 git clone https://github.com/SimoesCTT/plutarch-transcribe
 cd plutarch-transcribe &amp;&amp; pip install .
 
@@ -88,17 +87,15 @@ plutarch unlock YOUR-CODE                             # Pro, code emailed after 
 plutarch transcribe lecture.mp3 --format srt -o lecture.srt
 plutarch transcribe recordings/ --format vtt --output-dir subtitles/</pre>
   <p class="muted">Input: wav, mp3, m4a, flac and other common audio formats.
-  English only. No install handy? Fermion's
-  <a href="https://www.fermionresearch.com/research/phonon-nano/">browser demo</a>
-  runs the same weights on your device.</p>
+  English only.</p>
 
   <h2>Benchmarks</h2>
-  <p>Fermion Research's published figures for Phonon Nano (beam search, seven
+  <p>Published figures for the underlying model (beam search, seven
   public English test sets of the Open ASR Leaderboard; word error rate,
   lower is better):</p>
   <table>
     <tr><th>Model</th><th>Size</th><th>Average WER</th></tr>
-    <tr><td><strong>Phonon Nano</strong></td><td><strong>8.4 MB</strong></td><td><strong>14.59 %</strong></td></tr>
+    <tr><td><strong>Plutarch's model</strong></td><td><strong>8.4 MB</strong></td><td><strong>14.59 %</strong></td></tr>
     <tr><td>Whisper-tiny.en</td><td>75 MB</td><td>15.85 %</td></tr>
     <tr><td>Moonshine-tiny</td><td>54 MB</td><td>15.87 %</td></tr>
     <tr><td>Cactus Whistle</td><td>16.9 MB</td><td>16.01 %</td></tr>
@@ -106,25 +103,22 @@ plutarch transcribe recordings/ --format vtt --output-dir subtitles/</pre>
   </table>
   <p class="muted">On AMI meeting recordings: 16.97 % vs Whisper-base.en's
   17.34 %, at one seventeenth of the size. On digital silence it emits nothing.
-  Fermion reports 2,023× real time on an M5 MacBook. Sources:
-  <a href="https://www.fermionresearch.com/research/phonon-nano/">launch post</a>,
-  <a href="https://huggingface.co/FermionResearch/Phonon-Nano">model card</a> —
-  Fermion's own measurements, cited as published.</p>
+  Reported speed: 2,023× real time on an M5 MacBook. The model publisher's
+  measurements, cited as published; sources in the repository's
+  ATTRIBUTION.md.</p>
 
   <h2>Licence</h2>
   <p>Plutarch's wrapper code: Source-Available Licence 1.0 (individual use
   open; Linux distributions may not package or redistribute without prior
-  written permission). Phonon Nano weights and engine: Fermion Community
-  License — free for personal, research and education use and for
+  written permission). Underlying model weights and engine: community
+  licence — free for personal, research and education use and for
   organisations under US$1M revenue and US$1M funding (commercial use
-  registered once, free, with Fermion); larger organisations need a
-  commercial licence from Fermion Research. Full texts in the
+  registered once, free); larger organisations need a commercial licence
+  from the model publisher. Full texts and attribution in the
   <a href="https://github.com/SimoesCTT/plutarch-transcribe">repository</a>.</p>
 
   <footer>
-    <p><strong>Powered by Phonon, Fermion Research.</strong> Plutarch is an
-    independent product by Americo Simoes (OLYSSIPO), not affiliated with or
-    endorsed by Fermion Research. Support:
+    <p>Plutarch is a product by Americo Simoes (OLYSSIPO). Support:
     <a href="mailto:amexsimoes@gmail.com">amexsimoes@gmail.com</a></p>
   </footer>
 </main>

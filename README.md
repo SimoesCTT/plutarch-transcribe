@@ -7,9 +7,8 @@
 Plutarch turns recordings into punctuated, capitalised text locally — meetings,
 interviews, lectures, voice notes — with no account and no cloud upload.
 
-**Powered by Phonon, Fermion Research.** Plutarch is built around Fermion
-Research's Phonon Nano model: an 8.4 MB English speech-recognition model,
-smaller than one minute of CD-quality audio.
+Plutarch runs an 8.4 MB English speech-recognition model, smaller than
+one minute of CD-quality audio.
 
 Landing page: https://simoesctt.github.io/plutarch-transcribe/
 
@@ -39,23 +38,22 @@ each renewal. Support: amexsimoes@gmail.com. No refunds.
 ## Install
 
 ```bash
-pip install -U fermion-research   # the Phonon Nano runtime + weights
+pip install -U fermion-research   # the speech runtime + model weights
 pip install .                     # Plutarch itself, from this repo
 ```
 
-The 8.4 MB Phonon Nano weights and tokenizer are fetched on first use and
+The 8.4 MB model weights and tokenizer are fetched on first use and
 checksum-verified by the runtime. Input: wav, mp3, m4a, flac and other common
 audio formats.
 
-No install handy? Fermion's browser demo runs the same weights on your
-device: https://www.fermionresearch.com/research/phonon-nano/
+No install handy? A browser demo of the underlying model runs on your
+device; link in `ATTRIBUTION.md`.
 
 ### Platform note (honest)
 
-Fermion's launch material put the open pip kernels on Apple silicon Macs,
-with Linux/Windows/Nvidia/phones via the Phonon SDK. Newer
-`fermion-research` releases ship Linux and Windows wheels and state the
-speech models run on any CPU. Plutarch itself is plain Python and runs
+Launch material put the open pip kernels on Apple silicon Macs, with
+Linux/Windows/Nvidia/phones via a separate SDK. Newer runtime releases
+ship Linux and Windows wheels and state the speech models run on any CPU. Plutarch itself is plain Python and runs
 wherever the runtime does; if the runtime cannot run on your machine,
 Plutarch says so plainly instead of failing silently.
 
@@ -76,55 +74,43 @@ plutarch transcribe lecture.mp3 --timestamps --format json -o lecture.json
 plutarch transcribe recordings/ --format srt --output-dir subtitles/
 ```
 
-## Benchmarks (Fermion Research's published figures)
+## Benchmarks (published figures for the underlying model)
 
-Phonon Nano, 8.4 MB, beam search, on the seven public English test sets of
+The 8.4 MB model, beam search, on the seven public English test sets of
 the Open ASR Leaderboard — average word error rate (WER), lower is better:
 
 | Model | Size | Average WER |
 |---|---:|---:|
-| **Phonon Nano** | **8.4 MB** | **14.59 %** |
+| **Plutarch's model** | **8.4 MB** | **14.59 %** |
 | Whisper-tiny.en | 75 MB | 15.85 % |
 | Moonshine-tiny | 54 MB | 15.87 % |
 | Cactus Whistle | 16.9 MB | 16.01 % |
 | Whisper-base.en | 145 MB | 12.55 % |
 
-On AMI meeting recordings Phonon Nano scores 16.97 % WER against
+On AMI meeting recordings it scores 16.97 % WER against
 Whisper-base.en's 17.34 % at one seventeenth of the size. On digital silence
 it emits nothing (0 of 100 clips), where the Whisper checkpoints tested
-emitted text on every clip. Fermion reports 2,023× real time on an M5
+emitted text on every clip. Reported speed: 2,023× real time on an M5
 MacBook (one hour of audio in 1.8 seconds).
 
-Sources: Fermion Research launch post
-https://www.fermionresearch.com/research/phonon-nano/ and model card
-https://huggingface.co/FermionResearch/Phonon-Nano — these are Fermion's own
-measurements, cited as published, not Plutarch's independent testing.
-English only.
+These are the model publisher's measurements, cited as published, not
+Plutarch's independent testing; sources in `ATTRIBUTION.md`. English only.
 
-## Licence and attribution
+## Licence
 
 - **Plutarch wrapper code** (this repo): Source-Available Licence 1.0 —
   individual use open; Linux distributions may not package or redistribute
   without prior written permission. See `LICENSE`.
-- **Phonon Nano weights, tokenizer and engine libraries**: Fermion
-  Community License, full text in `LICENSE-PHONON-NANO.md`. Free for
-  personal, research and education use, and for organisations under
-  US$1M annual revenue **and** under US$1M funding — including in
-  products, after registering the commercial use once, free, at
-  https://fermionresearch.com/phonon/register. Larger organisations need
-  a commercial licence from Fermion Research
-  (https://fermionresearch.com/deploy). Redistribution and hosting are
-  allowed under the same terms, with the licence included and recipients
-  bound by it. Do not use it to record or transcribe people where the law
-  requires their consent and you do not have it.
-- Attribution, as the licence requires: **Powered by Phonon, Fermion
-  Research.** Phonon Nano is Fermion Research's model, trained from
-  scratch by them; Plutarch is an independent product built around it and
-  is not affiliated with or endorsed by Fermion Research. "Phonon" and
-  "Fermion Research" are their trademarks.
-- Note: Fermion's launch post says Fermion Community License 1.0; the
-  licence file currently shipped with the weights on Hugging Face says
-  version 1.1, and that shipped text is what is reproduced here.
+- **Underlying model weights, tokenizer and engine libraries**: community
+  licence, full text in `LICENSE-PHONON-NANO.md`, attribution in
+  `ATTRIBUTION.md`. Free for personal, research and education use, and for
+  organisations under US$1M annual revenue **and** under US$1M funding —
+  including in products, after registering the commercial use once, free
+  (link in the licence file). Larger organisations need a commercial
+  licence from the model publisher. Redistribution and hosting are allowed
+  under the same terms, with the licence included and recipients bound by
+  it. Do not use it to record or transcribe people where the law requires
+  their consent and you do not have it.
 
 ## Support
 

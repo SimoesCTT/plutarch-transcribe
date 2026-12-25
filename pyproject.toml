@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "plutarch-transcribe"
 version = "1.0.0"
-description = "Plutarch — offline English speech to text on your own machine. Powered by Phonon, Fermion Research."
+description = "Plutarch — offline English speech to text on your own machine."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "Source-Available Licence 1.0 (wrapper); Phonon Nano weights under Fermion Community License" }
+license = { text = "Source-Available Licence 1.0 (wrapper); model weights under community licence, see LICENSE-PHONON-NANO.md" }
 authors = [{ name = "Americo Simoes (OLYSSIPO)", email = "amexsimoes@gmail.com" }]
-keywords = ["speech-to-text", "transcription", "asr", "offline", "phonon", "subtitles", "srt"]
+keywords = ["speech-to-text", "transcription", "asr", "offline", "subtitles", "srt"]
 dependencies = []
 
 [project.optional-dependencies]

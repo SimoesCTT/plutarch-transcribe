@@ -3,11 +3,8 @@
 Offline English speech-to-text on your own machine. No account, no
 cloud upload of your audio: the model runs locally.
 
-Powered by Phonon, Fermion Research. Phonon Nano weights are under the
-Fermion Community License (see LICENSE-PHONON-NANO.md): free for
-personal/research use and for organisations under US$1M revenue and
-US$1M funding (commercial use registered once with Fermion); larger
-organisations need a commercial licence from Fermion Research.
+Underlying model weights are under a community licence (see
+LICENSE-PHONON-NANO.md and ATTRIBUTION.md).
 
 Free demo: one file at a time, plain-text transcript, 3 files a day.
 Pro (US$9/month): batch transcription, word timestamps, SRT/VTT/JSON
@@ -56,12 +53,10 @@ def load_engine():
         import fermion
     except ImportError:
         raise SystemExit(
-            "The Phonon Nano runtime is not installed.\n"
+            "The speech runtime is not installed.\n"
             "Install it with:  pip install -U fermion-research\n"
             "Then run plutarch again. The 8.4 MB model weights are "
             "fetched and checksum-verified on first use.\n"
-            "No install handy? Try the browser demo (runs on your device): "
-            "https://www.fermionresearch.com/research/phonon-nano/"
         )
     return fermion.load_speech("phonon-nano")
 
@@ -123,7 +118,7 @@ def collect_inputs(paths) -> list:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="plutarch",
-        description="Offline English speech-to-text. Powered by Phonon, Fermion Research.",
+        description="Plutarch — offline English speech-to-text.",
     )
     parser.add_argument("--version", action="version", version=f"plutarch {__version__}")
     sub = parser.add_subparsers(dest="command")
@@ -209,7 +204,6 @@ def main(argv=None) -> int:
         if not is_pro:
             _record_free_file()
 
-    print("Powered by Phonon, Fermion Research.", file=sys.stderr)
     return 0
 
 

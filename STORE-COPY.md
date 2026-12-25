@@ -4,8 +4,8 @@
 - Product: Plutarch Pro
 - Price: US$9.00 / month, recurring subscription, billed monthly
 - Description: Plutarch Pro — batch offline speech-to-text, word timestamps,
-  SRT/VTT/JSON subtitle export, no daily limit. Powered by Phonon, Fermion
-  Research. Monthly unlock code emailed after payment. Support
+  SRT/VTT/JSON subtitle export, no daily limit. Monthly unlock code
+  emailed after payment. Support
   amexsimoes@gmail.com. No refunds.
 - After creation: put the buy.stripe.com URL into
   `plutarch_transcribe/pro.py` (STRIPE_PRO_URL), README.md and
@@ -32,8 +32,8 @@ begins) at https://www.fermionresearch.com/phonon/register
 - Work email: amexsimoes@gmail.com
 - Company: OLYSSIPO
 - What are you building: Plutarch — offline English speech-to-text product
-  (free demo + Pro US$9/month), powered by Phonon Nano, attribution shown.
-- Phonon SDK checkbox: tick it (Linux/Windows/Android kernels wanted).
+  (free demo + Pro US$9/month), attribution in ATTRIBUTION.md.
+- SDK checkbox: tick it (Linux/Windows/Android kernels wanted).
 - Verify confirmation shown; report exact wording. No spend.
 
 ## Listing copy (Payhip / stores)
@@ -46,9 +46,9 @@ plain text. Plutarch Pro (US$9/month): batch transcription of many files
 or a whole folder, word timestamps, SRT/VTT/JSON subtitle export, no
 daily limit. Monthly unlock code emailed after payment.
 
-Powered by Phonon, Fermion Research — built around the 8.4 MB Phonon Nano
-model: 14.59 % average word error rate on the seven public Open ASR
-Leaderboard English sets (Fermion's published figures), beating
+Built around an 8.4 MB speech model: 14.59 % average word error rate on
+the seven public Open ASR Leaderboard English sets (published figures),
+beating
 Whisper-tiny.en (15.85 %, 75 MB) at one ninth of the size. English only.
 
 Install: pip install -U fermion-research, then Plutarch from GitHub.
