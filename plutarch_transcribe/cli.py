@@ -4,7 +4,7 @@ Offline English speech-to-text on your own machine. No account, no
 cloud upload of your audio: the model runs locally.
 
 Underlying model weights are under a community licence (see
-LICENSE-PHONON-NANO.md and ATTRIBUTION.md).
+LICENSE-MODEL.md and ATTRIBUTION.md).
 
 Free demo: one file at a time, plain-text transcript, 3 files a day.
 Pro (US$9/month): batch transcription, word timestamps, SRT/VTT/JSON
@@ -54,7 +54,7 @@ def load_engine():
     except ImportError:
         raise SystemExit(
             "The speech runtime is not installed.\n"
-            "Install it with:  pip install -U fermion-research\n"
+            "Install it with:  plutarch setup\n"
             "Then run plutarch again. The 8.4 MB model weights are "
             "fetched and checksum-verified on first use.\n"
         )
@@ -136,8 +136,17 @@ def main(argv=None) -> int:
     u.add_argument("code")
 
     sub.add_parser("status", help="show free/Pro status")
+    sub.add_parser("setup", help="fetch the speech runtime and model weights")
 
     args = parser.parse_args(argv)
+
+    if args.command == "setup":
+        import subprocess
+        print("Fetching the speech runtime (one-time download)...")
+        rc = subprocess.call([sys.executable, "-m", "pip", "install", "-U", "fermion-research>=0.2.18"])
+        if rc == 0:
+            print("Done. Try:  plutarch transcribe your-recording.m4a")
+        return rc
 
     if args.command == "unlock":
         try:
@@ -157,7 +166,6 @@ def main(argv=None) -> int:
             print(f"Free demo: {used}/{FREE_FILES_PER_DAY} files used today. "
                   f"Pro is {pro_mod.PRO_PRICE} (batch, timestamps, SRT/VTT/JSON, no daily limit).")
             print(pro_mod.upsell("Pro"))
-        print("Powered by Phonon, Fermion Research.")
         return 0
 
     if args.command != "transcribe":

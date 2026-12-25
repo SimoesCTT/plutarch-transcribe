@@ -38,8 +38,8 @@ each renewal. Support: amexsimoes@gmail.com. No refunds.
 ## Install
 
 ```bash
-pip install -U fermion-research   # the speech runtime + model weights
-pip install .                     # Plutarch itself, from this repo
+pip install .                     # Plutarch, from this repo
+plutarch setup                    # fetches the speech runtime + 8.4 MB model
 ```
 
 The 8.4 MB model weights and tokenizer are fetched on first use and
@@ -102,7 +102,7 @@ Plutarch's independent testing; sources in `ATTRIBUTION.md`. English only.
   individual use open; Linux distributions may not package or redistribute
   without prior written permission. See `LICENSE`.
 - **Underlying model weights, tokenizer and engine libraries**: community
-  licence, full text in `LICENSE-PHONON-NANO.md`, attribution in
+  licence, full text in `LICENSE-MODEL.md`, attribution in
   `ATTRIBUTION.md`. Free for personal, research and education use, and for
   organisations under US$1M annual revenue **and** under US$1M funding —
   including in products, after registering the commercial use once, free

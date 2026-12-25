@@ -8,13 +8,11 @@ version = "1.0.0"
 description = "Plutarch — offline English speech to text on your own machine."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "Source-Available Licence 1.0 (wrapper); model weights under community licence, see LICENSE-PHONON-NANO.md" }
+license = { text = "Source-Available Licence 1.0 (wrapper); model weights under community licence, see LICENSE-MODEL.md" }
 authors = [{ name = "Americo Simoes (OLYSSIPO)", email = "amexsimoes@gmail.com" }]
 keywords = ["speech-to-text", "transcription", "asr", "offline", "subtitles", "srt"]
 dependencies = []
 
-[project.optional-dependencies]
-engine = ["fermion-research>=0.2.18"]
 
 [project.scripts]
 plutarch = "plutarch_transcribe.cli:main"

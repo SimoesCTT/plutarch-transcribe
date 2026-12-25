@@ -25,17 +25,6 @@
 - After creation: put payhip.com/b/... into pro.py (PAYHIP_URL), README,
   docs/index.html, push, verify live page.
 
-## Fermion registration — browser task for parent agent
-Register commercial use (free, required by licence before commercial use
-begins) at https://www.fermionresearch.com/phonon/register
-- Name: Americo Simoes
-- Work email: amexsimoes@gmail.com
-- Company: OLYSSIPO
-- What are you building: Plutarch — offline English speech-to-text product
-  (free demo + Pro US$9/month), attribution in ATTRIBUTION.md.
-- SDK checkbox: tick it (Linux/Windows/Android kernels wanted).
-- Verify confirmation shown; report exact wording. No spend.
-
 ## Listing copy (Payhip / stores)
 Plutarch — speech to text, offline on your own machine. Your audio never
 leaves your computer.
@@ -51,5 +40,5 @@ the seven public Open ASR Leaderboard English sets (published figures),
 beating
 Whisper-tiny.en (15.85 %, 75 MB) at one ninth of the size. English only.
 
-Install: pip install -U fermion-research, then Plutarch from GitHub.
+Install: Plutarch from GitHub, then `plutarch setup`.
 Support amexsimoes@gmail.com. No refunds.
